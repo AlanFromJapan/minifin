@@ -39,6 +39,11 @@ OS Setup:
 - `sudo apt install -y smplayer  alsa-oss alsa-tools alsa-utils alsamixergui pulseaudio pavucontrol pavumeter` removed alsa-base that wasn't found (deprecated -> it's in alsa-utils now)
 - reboot, that works
 
+### Sound management
+
+It's using ALSA (Advanced Linux Sound Architecture), and there's a few useful command I'll keep here for memory:
+- `amixer` see the volume and controllers
+- `amixer sset Master 20%` set master volume to 20%
 
 ## Setup and playback
 
@@ -53,3 +58,23 @@ Run `python src/minifin.py` to play one randomly selected song, or
 `python src/minifin.py --search "song name"` to play a random matching song.
 Press Ctrl+C to stop playback. The account must have access to a music library,
 and the machine must have a working audio output.
+
+# Development
+
+## Why you not using VS.Code Remote extension?
+
+(question from smart people or future me, probably including some form of slur) ... because the VS.Code Server that it needs to install is not available for the obscure ARM32 variant the Banana Pi M2 Zero runs! So I made my own CICD to code on my PC and push/run the code to the board.
+
+## That's the CICD folder
+
+Make a SSH-passwordless setup, you'll thank me later: 
+```
+Generate RSA key	> ssh-keygen -t rsa -b 4096 -C "email@example.com"
+Copy key to server	> ssh-copy-id user@server
+Log in with key	    > ssh user@server
+```
+Taken from https://linuxize.com/post/how-to-setup-passwordless-ssh-login/
+
+What's what:
+- `push_run.sh` rsync local changes to the board
+- `rsync-exclude.txt` what to NOT rsync
