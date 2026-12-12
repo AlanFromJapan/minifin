@@ -6,7 +6,39 @@ Run small client in python on a cheapo Raspberry pi zero clone, so my kids can l
 
 ## How
 
+Many thanks to !
 - `jellyfin-apiclient-python` library (https://github.com/jellyfin/jellyfin-apiclient-python)
+
+## Hardware
+
+A Raspberry Pi Zero W would work, but I'm running on stuff I found in my drawer a **[BananaPi M2 Zero](https://docs.banana-pi.org/en/BPI-M2_Zero/BananaPi_BPI-M2_Zero)**
+- CPU: Allwinner H3/H2+, Quad-core Cortex-A7.
+- 512MB DDR 3 SDRAM.
+- WiFi (AP6212/K016) & BT onboard.(The WiFi chip of K016 does not support 5G WiFi.)
+- Mini HDMI.
+- 40 Pin Raspberry Pi-compatible GPIO, including UART, SPI, I2C, etc.
+
+## OS Setup 
+
+### OS installation
+
+Use the **Armbian_23.5.0-trunk.121_Bananapim2zero_bookworm_edge_6.2.11** image, it's OLD but it works flawlessly, if you get it to the SD card. 
+
+### Wifi
+
+Trick that made me loss an evening: the Wifi needs an *external antenna*, otherwise it is absolutely unreliable and unusable.
+
+### Sound setup
+
+I will use a cheapo 2 USD USB soundcard from Aliexpress, so it needs a little setup.
+
+Thanks to https://forum.armbian.com/topic/53378-enable-audio-outputinput-with-usb-sound-card-dongle-on-amlogic-tv-boxes/
+OS Setup: 
+
+- `sudo apt install ffmpeg --yes`
+- `sudo apt install -y smplayer  alsa-oss alsa-tools alsa-utils alsamixergui pulseaudio pavucontrol pavumeter` removed alsa-base that wasn't found (deprecated -> it's in alsa-utils now)
+- reboot, that works
+
 
 ## Setup and playback
 
