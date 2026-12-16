@@ -24,6 +24,12 @@ A Raspberry Pi Zero W would work, but I'm running on stuff I found in my drawer 
 
 Use the **Armbian_23.5.0-trunk.121_Bananapim2zero_bookworm_edge_6.2.11** image, it's OLD but it works flawlessly, if you get it to the SD card. 
 
+### SPI
+
+1. Enable in `armbian-config` the SPI0 interface (spidev)
+1. `/dev/spidev0.0` not showing? Then edit `/boot/armbienEnv.txt`, add `param_spidev_spi_bus=0` and reboot
+1. `echo spidev | sudo tee -a /etc/modules` to load spidev at each reboot (or once with `sudo modprobe spidev`)
+
 ### Wifi
 
 Trick that made me loss an evening: the Wifi needs an *external antenna*, otherwise it is absolutely unreliable and unusable.
@@ -58,6 +64,14 @@ Run `python src/minifin.py` to play one randomly selected song, or
 `python src/minifin.py --search "song name"` to play a random matching song.
 Press Ctrl+C to stop playback. The account must have access to a music library,
 and the machine must have a working audio output.
+
+## Screen
+
+The screen is a ST7735 1.8 inch screen from WeAct https://github.com/WeActStudio/WeAct-ST7735 bought here https://ja.aliexpress.com/item/1005001474889969.html.
+
+Since I will dev in python, I will reuse this most likely https://github.com/pimoroni/st7735-python/tree/main
+
+
 
 # Development
 

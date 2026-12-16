@@ -26,9 +26,16 @@ echo "Environment variables are set. Proceeding with push..."
 
 # Execute the push command
 rsync -avz ../src/ --exclude-from="rsync-exclude.txt" "$MINIFIN_SSH_TARGET:/home/alan/Git/minifin/src"
+rsync -avz ../fiddlings/ --exclude-from="rsync-exclude.txt" "$MINIFIN_SSH_TARGET:/home/alan/Git/minifin/fiddlings"
 
 echo "******************************************************************"
 echo -e "${C_LIME}Start the program remotely... ${NO_FORMAT}${C_RED}(Ctrl-C to kill)${NO_FORMAT}"
 
 # Run the program remotely (-t to keep the interractive shell opened so you can Ctrl-C the program)
-ssh -t "$MINIFIN_SSH_TARGET" "cd /home/alan/Git/minifin/src && ../bin/python minifin.py"
+
+# if no parameter run default python program or run the parameter
+if [ -z "$1" ]; then
+    ssh -t "$MINIFIN_SSH_TARGET" "cd /home/alan/Git/minifin/src && ../bin/python minifin.py"
+else
+    ssh -t "$MINIFIN_SSH_TARGET" "cd /home/alan/Git/minifin/src && ../bin/python $1"
+fi
